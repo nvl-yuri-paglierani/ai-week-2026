@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI Week · Yuri">
+  <meta name="theme-color" content="#6366f1">
+  <title>AI Week 2026 · Yuri</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8fafc;color:#1e293b}
+    #app{max-width:480px;margin:0 auto;min-height:100vh}
+
+    /* ── HEADER ── */
+    .app-header{background:#6366f1;color:white;padding:16px;position:sticky;top:0;z-index:100}
+    .app-header h1{font-size:18px;font-weight:700}
+    .app-header .sub{font-size:12px;opacity:.8;margin-top:2px}
+    .day-tabs{display:flex;gap:8px;margin-top:12px}
+    .day-tab{flex:1;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:white;transition:background .15s}
+    .day-tab.active{background:white;color:#6366f1}
+
+    /* ── GRID ── */
+    .grid-wrap{padding:12px 12px 88px}
+    .time-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+    .time-lbl{width:42px;min-width:42px;font-size:11px;color:#64748b;font-weight:600;padding-top:11px}
+    .talks-group{flex:1;display:flex;gap:6px}
+
+    /* ── CARDS ── */
+    .card{flex:1;background:white;border-radius:10px;padding:10px 12px;cursor:pointer;border:1.5px solid #e2e8f0;-webkit-tap-highlight-color:transparent}
+    .card:active{transform:scale(.98)}
+    .card.keynote{border-color:#f59e0b;background:#fffbeb}
+    .card.noted{border-left:3px solid #6366f1}
+    .card.past{opacity:.45}
+    .card-badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+    .badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}
+    .b-kn{background:#fef3c7;color:#92400e}
+    .b-cf{background:#fee2e2;color:#dc2626}
+    .b-sh{background:#dbeafe;color:#1d4ed8}
+    .card-title{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:3px}
+    .card-spk{font-size:11px;color:#64748b}
+    .card-sala{font-size:10px;color:#94a3b8;margin-top:2px}
+
+    /* ── DOWNLOAD BAR ── */
+    .dl-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;padding:12px 16px;background:white;border-top:1px solid #e2e8f0}
+    .btn-dl{width:100%;max-width:480px;display:block;margin:0 auto;padding:13px;background:#6366f1;color:white;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+    .btn-dl:active{background:#4f46e5}
+
+    /* ── DETAIL ── */
+    #view-detail{display:none;background:#f8fafc;min-height:100vh}
+    .det-header{background:#6366f1;color:white;padding:14px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px}
+    .btn-back{background:rgba(255,255,255,.2);border:none;color:white;padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;white-space:nowrap}
+    .det-body{padding:16px 16px 48px}
+    .det-title{font-size:18px;font-weight:700;line-height:1.3;margin:8px 0 4px}
+    .det-meta{font-size:13px;color:#64748b;margin-bottom:2px}
+    .det-section{margin-top:20px}
+    .det-section h3{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+    .det-section p{font-size:14px;line-height:1.6;color:#374151}
+    .conflict-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px;color:#9a3412;line-height:1.5}
+    .shared-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;color:#1e40af}
+    .links-row{display:flex;flex-wrap:wrap;gap:8px}
+    .lchip{display:inline-block;background:#ede9fe;color:#5b21b6;padding:7px 14px;border-radius:20px;font-size:13px;text-decoration:none;font-weight:500}
+    .lchip:active{background:#ddd6fe}
+    .lchip.na{background:#f1f5f9;color:#94a3b8;pointer-events:none}
+    textarea{width:100%;min-height:160px;border:1.5px solid #e2e8f0;border-radius:10px;padding:12px;font-size:15px;font-family:inherit;line-height:1.5;resize:vertical;color:#1e293b;background:white}
+    textarea:focus{outline:none;border-color:#6366f1}
+    .note-hint{font-size:11px;color:#22c55e;margin-top:4px;min-height:16px}
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- GRID VIEW -->
+  <div id="view-grid">
+    <div class="app-header">
+      <h1>AI Week · Yuri</h1>
+      <div class="sub">19–20 Maggio 2026</div>
+      <div class="day-tabs">
+        <button class="day-tab active" id="tab-1" onclick="switchDay(1)">Day 1 · 19 Mag</button>
+        <button class="day-tab"        id="tab-2" onclick="switchDay(2)">Day 2 · 20 Mag</button>
+      </div>
+    </div>
+    <div id="grid-container" class="grid-wrap"></div>
+    <div class="dl-bar">
+      <button class="btn-dl" onclick="downloadNotes()">⬇ Download Note</button>
+    </div>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="view-detail">
+    <div class="det-header">
+      <button class="btn-back" id="btn-back" onclick="showGrid()">← Day 1</button>
+    </div>
+    <div id="det-body" class="det-body"></div>
+  </div>
+
+</div>
+<script>
+// ── DATA (filled in Tasks 3 & 4) ──────────────────────────────
+const TALKS = { d1: [], d2: [] };
+
+// ── STATE ─────────────────────────────────────────────────────
+let currentDay = 1;
+const PERSON   = 'yuri';
+const DATES    = { 1: '2026-05-19', 2: '2026-05-20' };
+
+// ── GRID ──────────────────────────────────────────────────────
+function switchDay(d) {
+  currentDay = d;
+  document.getElementById('tab-1').classList.toggle('active', d === 1);
+  document.getElementById('tab-2').classList.toggle('active', d === 2);
+  renderGrid();
+}
+
+function renderGrid() {
+  const talks = TALKS['d' + currentDay];
+  const now   = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const evDate = DATES[currentDay];
+
+  const byTime = {};
+  talks.forEach(t => { (byTime[t.time] = byTime[t.time] || []).push(t); });
+  const times = Object.keys(byTime).sort();
+
+  const html = times.map(time => {
+    const group  = byTime[time];
+    const isPast = today === evDate
+      ? now > parseLocalTime(evDate, time)
+      : today > evDate;
+    return `<div class="time-row">
+      <div class="time-lbl">${time}</div>
+      <div class="talks-group">${group.map(t => cardHtml(t, isPast)).join('')}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('grid-container').innerHTML = html;
+}
+
+function parseLocalTime(dateStr, timeStr) {
+  const [h, m] = timeStr.split(':').map(Number);
+  const d = new Date(dateStr); d.setHours(h, m, 0, 0); return d;
+}
+
+function cardHtml(t, isPast) {
+  const noted = loadNote(t.id).trim() !== '';
+  const cls   = ['card', t.keynote ? 'keynote' : '', noted ? 'noted' : '', isPast ? 'past' : ''].filter(Boolean).join(' ');
+  const badges = [
+    t.keynote ? '<span class="badge b-kn">⭐ keynote</span>' : '',
+    t.conflict ? '<span class="badge b-cf">⚡ conflitto</span>' : '',
+    t.shared   ? '<span class="badge b-sh">👥 condiviso</span>' : '',
+  ].filter(Boolean).join('');
+  return `<div class="${cls}" onclick="showDetail('${t.id}')">
+    ${badges ? `<div class="card-badges">${badges}</div>` : ''}
+    <div class="card-title">${t.title}</div>
+    <div class="card-spk">${t.speaker}${t.org ? ' · ' + t.org : ''}</div>
+    <div class="card-sala">${t.sala} · ${t.time}–${t.timeEnd}</div>
+  </div>`;
+}
+
+// ── DETAIL ────────────────────────────────────────────────────
+function showDetail(id) {
+  const t = findTalk(id);
+  if (!t) return;
+
+  document.getElementById('btn-back').textContent = '← Day ' + currentDay;
+
+  const linksHtml = t.links && t.links.length
+    ? t.links.map(l => l.url
+        ? `<a class="lchip" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`
+        : `<span class="lchip na">${l.label}</span>`
+      ).join('')
+    : '<span class="lchip na">Nessun link disponibile</span>';
+
+  document.getElementById('det-body').innerHTML = `
+    <div class="card-badges">
+      ${t.keynote  ? '<span class="badge b-kn">⭐ KEYNOTE</span>' : ''}
+      ${t.conflict ? '<span class="badge b-cf">⚡ CONFLITTO</span>' : ''}
+      ${t.shared   ? '<span class="badge b-sh">👥 CONDIVISO CON MARCO</span>' : ''}
+    </div>
+    <div class="det-title">${t.title}</div>
+    <div class="det-meta">${t.speaker}${t.org ? ' · ' + t.org : ''}</div>
+    <div class="det-meta">${t.time}–${t.timeEnd} · ${t.sala}</div>
+
+    <div class="det-section">
+      <h3>Perché</h3>
+      <p>${t.perche}</p>
+    </div>
+
+    ${t.conflict ? `<div class="conflict-box">⚡ <strong>Conflitto:</strong> ${t.conflict}</div>` : ''}
+    ${t.shared   ? `<div class="shared-box">👥 Talk condiviso con Marco — stessa sala, stesso orario.</div>` : ''}
+
+    <div class="det-section">
+      <h3>Speaker</h3>
+      <p>${t.speaker_context || '<em style="color:#94a3b8">Info speaker non disponibile</em>'}</p>
+    </div>
+
+    <div class="det-section">
+      <h3>Links</h3>
+      <div class="links-row">${linksHtml}</div>
+    </div>
+
+    <div class="det-section">
+      <h3>Note</h3>
+      <textarea id="note-ta" placeholder="Scrivi le tue note qui…"
+        oninput="saveNote('${id}', this.value)">${esc(loadNote(id))}</textarea>
+      <div class="note-hint" id="note-hint"></div>
+    </div>
+  `;
+
+  document.getElementById('view-grid').style.display   = 'none';
+  document.getElementById('view-detail').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function showGrid() {
+  document.getElementById('view-detail').style.display = 'none';
+  document.getElementById('view-grid').style.display   = '';
+  renderGrid();
+}
+
+function findTalk(id) {
+  return [...TALKS.d1, ...TALKS.d2].find(t => t.id === id) || null;
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── NOTES ─────────────────────────────────────────────────────
+function saveNote(id, text) {
+  localStorage.setItem(`note_${PERSON}_${id}`, text);
+  const h = document.getElementById('note-hint');
+  if (h) { h.textContent = 'Salvato'; clearTimeout(h._t); h._t = setTimeout(() => { h.textContent = ''; }, 1500); }
+}
+
+function loadNote(id) {
+  return localStorage.getItem(`note_${PERSON}_${id}`) || '';
+}
+
+// ── EXPORT ────────────────────────────────────────────────────
+function downloadNotes() {
+  const dayNames = { 1: '19 Maggio 2026', 2: '20 Maggio 2026' };
+  let md = `# AI Week 2026 — Note Yuri\n_Esportato il ${new Date().toLocaleString('it-IT')}_\n\n---\n\n`;
+  let any = false;
+
+  [1, 2].forEach(d => {
+    const withNotes = TALKS['d'+d].filter(t => loadNote(t.id).trim());
+    if (!withNotes.length) return;
+    any = true;
+    md += `## Day ${d} — ${dayNames[d]}\n\n`;
+    withNotes.forEach(t => {
+      md += `### ${t.time} · ${t.title} — ${t.speaker}\n`;
+      md += `**Sala:** ${t.sala} · ${t.time}–${t.timeEnd}\n\n`;
+      md += loadNote(t.id).trim() + '\n\n';
+    });
+  });
+
+  if (!any) { alert('Nessuna nota ancora scritta.'); return; }
+
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  const dt   = new Date();
+  a.download = `ai-week-yuri-note-${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}.md`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+// ── SERVICE WORKER ────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+renderGrid();
+</script>
+</body>
+</html>
