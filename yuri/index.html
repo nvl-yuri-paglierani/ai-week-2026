@@ -99,7 +99,128 @@
 </div>
 <script>
 // ── DATA (filled in Tasks 3 & 4) ──────────────────────────────
-const TALKS = { d1: [], d2: [] };
+const TALKS = {
+d1: [
+  { id:'d1_t01', time:'09:30', timeEnd:'10:00', sala:'Maxi Stage 2',
+    title:'Hybrid AI: Why AI in Organizations Is an Organizational, Technical, and Economic Choice',
+    speaker:'Massimo Chiriatti', org:'Lenovo',
+    perche:'Framework decisionale cloud vs on-premise vs hybrid per portare AI in produzione',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t02', time:'10:00', timeEnd:'10:30', sala:'Stage 4',
+    title:'Agents that learn: a soft actor-critic approach',
+    speaker:'Lorenzo Colombo Maria & Gagliardi', org:'TIM Enterprise',
+    perche:'Architettura agentica con separazione reasoning/execution, RL con memoria globale, LLM-agnostic e on-premise',
+    keynote:false,
+    conflict:'10:00–10:30: in conflitto con Xference/HikmaAI (Maxi Stage 2) — entrambi tecnici e production-focused, scegliere al momento',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t03', time:'10:00', timeEnd:'10:30', sala:'Maxi Stage 2',
+    title:'Securing a European Sovereign Inference Provider: a Technical Case Study',
+    speaker:'Andrea Pili & Mauro Medda', org:'Xference / HikmaAI',
+    perche:'Threat model, adversarial testing pre-deployment, runtime enforcement su LLM in produzione',
+    keynote:false,
+    conflict:'10:00–10:30: in conflitto con TIM Enterprise (Stage 4) — entrambi tecnici e production-focused, scegliere al momento',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t04', time:'11:00', timeEnd:'11:15', sala:'Main Stage',
+    title:'Transformer Anecdotes: Attention Is All You Need',
+    speaker:'Llion Jones', org:'Sakana AI',
+    perche:'Co-autore dei Transformer: talk storico/accademico di spicco assoluto',
+    keynote:true, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t05', time:'11:15', timeEnd:'11:45', sala:'Maxi Stage 1',
+    title:"AI doesn't start with models. It starts with control",
+    speaker:'Andreas Unger & Philipp Niklaus', org:'BWO System',
+    perche:"Prospettiva production-grade su come passare da idea a sistema AI operativo scalabile",
+    keynote:false,
+    conflict:"11:15–11:30 overlap: BWO System finisce alle 11:45, AWS/Anthropic iniziano alle 11:30 — entrare a metà nel talk AWS",
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t06', time:'11:30', timeEnd:'12:00', sala:'Standup Stage 2',
+    title:'Building Agentic AI solutions with AWS: tools, best practices, and use cases',
+    speaker:'Matteo Restelli & Walter Dal Mut', org:'AWS / Corley Cloud',
+    perche:'Amazon Bedrock, AgentCore, Strands — pattern e best practice per agentic AI in produzione',
+    keynote:false,
+    conflict:'11:30–12:00: in conflitto con Gian Segato (Anthropic) al Podcast/TV Stage — Segato più raro',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t07', time:'11:30', timeEnd:'12:00', sala:'Podcast/TV Stage',
+    title:'An exclusive interview with Gian Segato, Anthropic',
+    speaker:'Gian Segato', org:'Anthropic',
+    perche:'Data Science Manager for Research di Anthropic su evoluzione genAI e come si scala con Claude',
+    keynote:false,
+    conflict:'11:30–12:00: in conflitto con AWS (Standup Stage 2) — preferire Segato per la rarità',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t08', time:'12:30', timeEnd:'12:45', sala:'Tech Stage',
+    title:'Evaluating and improving Replit Agent at scale',
+    speaker:'Michele Catasta', org:'Replit',
+    perche:'Framework di eval e miglioramento continuo di un coding agent — feedback loop tra usage reale e model improvement',
+    keynote:true,
+    conflict:'12:30–12:45: in conflitto con Pascale Fung (Main Stage) — Catasta più applicativo, Fung più research-oriented',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t09', time:'12:30', timeEnd:'12:45', sala:'Main Stage',
+    title:'Towards AI that understands the Real World',
+    speaker:'Pascale Fung', org:'AMI / HKUST',
+    perche:'World models, ragionamento, pianificazione, memoria e azione — frontiera oltre il next-token prediction',
+    keynote:true,
+    conflict:'12:30–12:45: in conflitto con Michele Catasta (Tech Stage) — Fung più research-oriented',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t10', time:'12:45', timeEnd:'13:15', sala:'Stage 1',
+    title:'The rise of AI Native Software Lifecycle',
+    speaker:'Costantino Cavallo', org:'ALTERMAIND',
+    perche:'Shift da scrittura codice a orchestrazione context, validation, governance — SDLC AI-native',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t11', time:'13:45', timeEnd:'14:15', sala:'Maxi Stage 1',
+    title:'The Agent Operating System: Lessons from Building ElevenAgents by ElevenLabs',
+    speaker:'Jozef Marko', org:'ElevenLabs',
+    perche:'Speech recognition, turn-taking, deployment su telephony/web/mobile in un control plane unico',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t12', time:'14:00', timeEnd:'14:30', sala:'Stage 2',
+    title:'Building AI: How an Italian LLM Is Created, Evolves, and Becomes Specialized',
+    speaker:'Igor Bailo & Gianmarco Ciarfaglia', org:'Engineering Group',
+    perche:'EngGPT 2 — LLM italiano addestrato da zero, scelte di training, specializzazione, AI Act compliance',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t13', time:'14:45', timeEnd:'15:00', sala:'Tech Stage',
+    title:'Agentic AI for unstructured data: enterprise documents into operational knowledge',
+    speaker:'Piergiorgio De Campo', org:'TIM Enterprise',
+    perche:'Actor/Critic agentico + RL con RAG e GraphRAG, deployment on-premise, observability',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t14', time:'15:15', timeEnd:'15:45', sala:'Maxi Stage 1',
+    title:"Building the AI Continent: Europe's Path towards Trusted and Applied AI",
+    speaker:'Lucilla Sioli', org:'European Commission',
+    perche:"Direttore Ufficio europeo per l'IA: aggiornamento operativo su AI Act enforcement",
+    keynote:true, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t15', time:'16:15', timeEnd:'16:30', sala:'Tech Stage',
+    title:'Deploying AI Agents in Production: What Nobody Tells You Before You Start',
+    speaker:'Alessandro La Ciura & Chiara Arlati', org:'LiveHelp',
+    perche:'Data, governance, voice, guardrails, complessità agentica — da centinaia di implementazioni reali',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t16', time:'17:00', timeEnd:'17:15', sala:'Tech Stage',
+    title:"AI is a tool, not a product. Quindi's experience in industrial production planning",
+    speaker:'Davide Ganito', org:'Quindi',
+    perche:'Caso concreto di AI in pianificazione produzione industriale',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t17', time:'17:00', timeEnd:'18:00', sala:'AI Play Stage',
+    title:'MEETUP: Vibe Coding & Agentic AI',
+    speaker:'Community', org:'',
+    perche:'Networking con developer e builder su vibe coding e agentic AI',
+    keynote:false, conflict:null, shared:false,
+    speaker_context:'Sessione di networking informale — nessun relatore fisso.',
+    links:[] },
+],
+d2: []
+};
 
 // ── STATE ─────────────────────────────────────────────────────
 let currentDay = 1;
