@@ -99,7 +99,136 @@
 </div>
 <script>
 // ── DATA (filled in Tasks 3 & 4) ──────────────────────────────
-const TALKS = { d1: [], d2: [] };
+const TALKS = {
+d1: [
+  { id:'d1_t01', time:'09:45', timeEnd:'10:15', sala:'Stage 1',
+    title:'Reimagining work: the organizational revolution of AI',
+    speaker:'Giovanni Macca', org:'Imaginars',
+    perche:"Ridisegnare chi fa cosa con AI invece di fare le stesse cose più veloce — frame strategico per manager",
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t02', time:'10:30', timeEnd:'11:00', sala:'AI Play Stage',
+    title:'1,000 Trigger Points per Week: The Creative Architecture of €10M AI-First E-commerce',
+    speaker:'Alessandro Gargiulo', org:'American Uncle',
+    perche:"Architettura operativa di un'agenzia AI-first dietro e-commerce da €10M",
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t03', time:'10:30', timeEnd:'11:00', sala:'AI Startup Summit - Stage 1',
+    title:'Come espandere la tua startup in Silicon Valley: il percorso INNOVIT',
+    speaker:'Jacopo Naidi', org:'INNOVIT',
+    perche:'GTM verso il mercato USA per chi vuole posizionare prodotti AI oltre l\'Italia',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t04', time:'10:45', timeEnd:'11:00', sala:'Main Stage',
+    title:'After AI: A Journey to Horizon X',
+    speaker:'Scott Likens', org:'PwC',
+    perche:'Global Chief AI Engineer PwC: framework "Horizon X" per i leader sulle tecnologie emergenti',
+    keynote:true, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t05', time:'11:15', timeEnd:'11:30', sala:'Main Stage',
+    title:'AI in practice, practices for AI',
+    speaker:'Stefano Sperimborgo', org:'Accenture',
+    perche:'Da migliaia di progetti reali: cosa differenzia le aziende che generano valore oggi',
+    keynote:false,
+    conflict:'11:15–11:30: in conflitto con John Abel (Google Cloud) al Tech Stage — preferire Abel per prospettiva enterprise EMEA',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t06', time:'11:15', timeEnd:'11:30', sala:'Tech Stage',
+    title:'Operationalizing the Agentic Enterprise — Scaling Google Cloud AI: From Pilots to Integrated Workflows',
+    speaker:'John Abel', org:'Google Cloud',
+    perche:'MD EMEA Google Cloud: transizione da passive tools a proactive agentic ecosystems',
+    keynote:true,
+    conflict:'11:15–11:30: in conflitto con Accenture (Main Stage) — preferire Abel',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t07', time:'12:30', timeEnd:'13:00', sala:'AI Startup Summit - Stage 1',
+    title:'AI Growth Strategy',
+    speaker:'Matteo Aliotta', org:'LTV',
+    perche:'Go-to-market di prodotti e servizi nell\'era AI: trend 2026 per crescere',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t08', time:'12:45', timeEnd:'13:15', sala:'Stage 5',
+    title:'Arsenalia e IVAS Group: how an Italian manufacturing SMB innovates',
+    speaker:'Riccardo Zamana, Julian Beccari & Federico Colonna', org:'Arsenalia / IVAS',
+    perche:'PMI manifatturiera italiana: velocità come vantaggio competitivo, AI dove impatta il P&L',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t09', time:'13:00', timeEnd:'13:30', sala:'AI Startup Summit - Stage 1',
+    title:'How conversations within a company can become your competitive advantage',
+    speaker:'Andrea di Foggia', org:'AskMentor',
+    perche:'Analisi conversazioni di vendita: tasso di successo da 1% a 92% — dati reali',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t10', time:'13:15', timeEnd:'14:15', sala:'Stage 3',
+    title:'Panel: Building an AI Valley in Italy: Vision, Strategies, and Reality',
+    speaker:'Piero Scaruffi + others', org:'Silicon Valley AI Research Inst.',
+    perche:'Ecosistema AI italiano con Piero Scaruffi — prospettiva di mercato strategica',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t11', time:'14:15', timeEnd:'14:45', sala:'Stage 1',
+    title:'Arsenalia, Electrolux Professional Group & Microsoft: Governing Augmented Intelligence',
+    speaker:'Daniele Palmitesta, Roberta Mattera Russo & Stefano Desiderio', org:'Arsenalia / Electrolux',
+    perche:'Governance, training interno e adoption in una multinazionale: da sperimentazione a capability reale',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t12', time:'14:30', timeEnd:'15:00', sala:'Maxi Stage 2',
+    title:'From clustering to action: how agentic AI transforms retail from reactive to autonomous',
+    speaker:'Francesca Fortunato & Angela Sebastianelli', org:'Var Group',
+    perche:'CRM + clustering comportamentale + agenti autonomi su fashion e-commerce reale',
+    keynote:false,
+    conflict:'14:30–14:45 overlap: Var Group finisce alle 15:00, ENI+Intesa inizia alle 14:45 — spostarsi alla parte centrale',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t13', time:'14:45', timeEnd:'15:15', sala:'Stage 5',
+    title:'AI-powered Reinvention – The Transformation Journey of Intesa Sanpaolo and ENI',
+    speaker:'Stefano Sperimborgo, Alessandra Fidanzi & Maddalena Amoruso', org:'Accenture / ENI / Intesa Sanpaolo',
+    perche:'Due dei maggiori casi di adoption AI in Italia con risultati misurabili',
+    keynote:true,
+    conflict:'14:45: arrivare a metà dopo Var Group',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t14', time:'15:15', timeEnd:'15:30', sala:'Tech Stage',
+    title:'Together, We Build: From AI Hacks to Team Infrastructure',
+    speaker:'Yann Alexandre Petretti', org:'Notion',
+    perche:'Ecosystem Lead EMEA Notion: shift da AI personale a sistema condiviso del team',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t15', time:'16:00', timeEnd:'16:30', sala:'AI Startup Summit - Stage 2',
+    title:"AI Won't Fix Your Company. It Will Expose It.",
+    speaker:'Alexandre Gagliano', org:'Aumentia',
+    perche:'Come trasformare AI in un operating system con ROI misurabile — perché i progetti falliscono',
+    keynote:false,
+    conflict:"16:00–16:30: in conflitto con Daikin (Stage 4) — Gagliano più strategico/generale, Daikin più caso industriale concreto",
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t16', time:'16:00', timeEnd:'16:30', sala:'Stage 4',
+    title:"How the paradigm shift brought AI into Daikin's processes",
+    speaker:"Paolo Vaona & Francesco Aruta", org:'Horsa / Daikin Applied Europe',
+    perche:'Caso industriale reale: qualità prodotto su scala globale, errori concreti e decisioni difficili',
+    keynote:false,
+    conflict:'16:00–16:30: in conflitto con Gagliano (AI Startup Summit Stage 2)',
+    shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t17', time:'16:30', timeEnd:'16:45', sala:'Main Stage',
+    title:'Now That Everyone Can Build',
+    speaker:'Aino Bergius', org:'Lovable',
+    perche:'CEO Office Lovable: quando il building è accessibile a tutti, cosa differenzia chi trasforma l\'accesso in impatto',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t18', time:'17:00', timeEnd:'17:30', sala:'Standup Stage 2',
+    title:'Management control in the age of AI: why invoicing is no longer enough',
+    speaker:'Alessandro Bergamini', org:'OSM Finance',
+    perche:'AI nel controllo di gestione delle PMI — ROI delle iniziative AI',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+
+  { id:'d1_t19', time:'17:30', timeEnd:'17:45', sala:'Main Stage',
+    title:"AI Isn't Killing SaaS. It's Choosing the Winners",
+    speaker:'Nicola Laganà', org:'Factorial',
+    perche:'Risposta al crollo SaaS di febbraio 2026: chi sopravvive e chi guida il cambiamento',
+    keynote:false, conflict:null, shared:false, speaker_context:'', links:[] },
+],
+d2: []
+};
 
 // ── STATE ─────────────────────────────────────────────────────
 let currentDay = 1;
