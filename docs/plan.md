@@ -26,15 +26,15 @@
 |------|--------|------|
 | Task 1: Repo + Pages workflow | ✅ DONE | Pages abilitato via API; commit `7d0e69a` |
 | Task 2: Yuri app shell | ✅ DONE | commit `d54c5e4`; spec review ✅ |
-| Task 3: Yuri Day 1 data | ⏳ PROSSIMO | — |
-| Task 4: Yuri Day 2 data | ⏳ pending | — |
-| Task 5: Speaker links Yuri | ⏳ pending | — |
-| Task 6: Marco app shell | ⏳ pending | — |
-| Task 7: Marco Day 1 data | ⏳ pending | — |
-| Task 8: Marco Day 2 data | ⏳ pending | — |
-| Task 9: Speaker links Marco | ⏳ pending | — |
-| Task 10: Service workers + manifests | ⏳ pending | — |
-| Task 11: Final push + verify | ⏳ pending | — |
+| Task 3: Yuri Day 1 data | ✅ DONE | commit `b789e3f`; 17 talks |
+| Task 4: Yuri Day 2 data | ✅ DONE | commit `8809dbc`; 23 talks |
+| Task 5: Speaker links Yuri | ✅ DONE | commit `7ef5f2d`; tutti i speaker |
+| Task 6: Marco app shell | ✅ DONE | commit `571e452`; blue theme |
+| Task 7: Marco Day 1 data | ✅ DONE | commit `a7ec6ac`; 19 talks |
+| Task 8: Marco Day 2 data | ✅ DONE | commit `88c77bb`; 21 talks |
+| Task 9: Speaker links Marco | ✅ DONE | commit `accfcf9`; tutti i speaker |
+| Task 10: Service workers + manifests | ✅ DONE | commit `a090849` |
+| Task 11: Final push + verify | ✅ DONE | push `accfcf9`; Pages deploy ✅ |
 
 ---
 
